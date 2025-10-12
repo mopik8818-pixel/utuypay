@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAYMENT BY UTUYY OFFC</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            overflow-x: hidden;
+            color: white;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+        }
+
+        .background-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+        }
+
+        .background-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://files.catbox.moe/srog7t.jpg') center/cover no-repeat;
+            opacity: 0.4;
+        }
+
+        .background-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(15, 12, 41, 0.9), rgba(48, 43, 99, 0.85));
+            z-index: -1;
+        }
+
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .floating-element {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+
+        .floating-element:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-element:nth-child(2) {
+            width: 120px;
+            height: 120px;
+            top: 70%;
+            left: 80%;
+            animation-delay: -5s;
+        }
+
+        .floating-element:nth-child(3) {
+            width: 60px;
+            height: 60px;
+            top: 40%;
+            left: 85%;
+            animation-delay: -10s;
+        }
+
+        .floating-element:nth-child(4) {
+            width: 100px;
+            height: 100px;
+            top: 80%;
+            left: 15%;
+            animation-delay: -7s;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0;
+            animation: fadeIn 1.5s ease;
+        }
+
+        .logo {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: #6a11cb;
+            text-shadow: 0 0 20px rgba(106, 17, 203, 0.7);
+            animation: pulse 2s infinite;
+        }
+
+        h1 {
+            font-size: 3.2rem;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, #6a11cb, #2575fc, #6a11cb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            background-size: 200% auto;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto 25px;
+            color: #e0e0ff;
+            line-height: 1.6;
+        }
+
+        .highlight {
+            color: #6a11cb;
+            font-weight: bold;
+        }
+
+        .payment-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .payment-card {
+            background: rgba(30, 30, 60, 0.7);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+            transition: all 0.4s ease;
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(106, 17, 203, 0.3);
+            animation: fadeInUp 0.8s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .payment-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #6a11cb, #2575fc);
+        }
+
+        .payment-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            border-color: #6a11cb;
+        }
+
+        .payment-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .payment-icon {
+            font-size: 3rem;
+            margin-right: 20px;
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .dana-icon {
+            background: linear-gradient(135deg, #118EEA, #0a6ebd);
+        }
+
+        .gopay-icon {
+            background: linear-gradient(135deg, #00AA13, #008a0f);
+        }
+
+        .ovo-icon {
+            background: linear-gradient(135deg, #4C2A86, #3a1f65);
+        }
+
+        .payment-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .payment-details {
+            margin-bottom: 25px;
+        }
+
+        .payment-details p {
+            margin: 15px 0;
+            font-size: 1.2rem;
+        }
+
+        .account-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #6a11cb;
+            letter-spacing: 1.5px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 12px 20px;
+            border-radius: 12px;
+            display: inline-block;
+            margin-top: 8px;
+            border: 1px solid rgba(106, 17, 203, 0.4);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .account-name {
+            font-weight: 600;
+            color: #2575fc;
+            font-size: 1.3rem;
+        }
+
+        .copy-btn {
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            border: none;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 15px;
+            font-size: 1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 5px 15px rgba(106, 17, 203, 0.4);
+        }
+
+        .copy-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(106, 17, 203, 0.6);
+        }
+
+        .instructions {
+            background: rgba(30, 30, 60, 0.7);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(106, 17, 203, 0.3);
+            margin-bottom: 50px;
+            animation: fadeInUp 0.8s ease 0.4s both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .instructions::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #2575fc, #6a11cb);
+        }
+
+        .instructions h2 {
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            color: #6a11cb;
+            text-align: center;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .step {
+            text-align: center;
+            padding: 30px 20px;
+            background: rgba(40, 40, 70, 0.6);
+            border-radius: 15px;
+            transition: all 0.3s;
+            border: 1px solid rgba(106, 17, 203, 0.2);
+        }
+
+        .step:hover {
+            transform: translateY(-8px);
+            background: rgba(50, 50, 90, 0.7);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-weight: bold;
+            font-size: 1.5rem;
+            box-shadow: 0 8px 20px rgba(106, 17, 203, 0.4);
+        }
+
+        .step p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 50px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 1rem;
+            opacity: 0.8;
+            color: #e0e0ff;
+        }
+
+        .audio-control {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: rgba(30, 30, 60, 0.9);
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            transition: all 0.3s;
+            border: 2px solid rgba(106, 17, 203, 0.5);
+            animation: pulse 2s infinite;
+        }
+
+        .audio-control:hover {
+            transform: scale(1.15);
+            background: rgba(40, 40, 80, 0.95);
+            box-shadow: 0 12px 30px rgba(106, 17, 203, 0.5);
+        }
+
+        .audio-control i {
+            font-size: 2rem;
+            color: #6a11cb;
+        }
+
+        .notification {
+            position: fixed;
+            bottom: 110px;
+            right: 25px;
+            background: rgba(30, 30, 60, 0.95);
+            padding: 18px 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            border-left: 5px solid #6a11cb;
+            transform: translateX(150%);
+            transition: transform 0.4s;
+            z-index: 100;
+            font-weight: 600;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(106, 17, 203, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(106, 17, 203, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(106, 17, 203, 0); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+            100% { transform: translateY(0) rotate(360deg); }
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .payment-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .steps {
+                grid-template-columns: 1fr;
+            }
+            
+            .payment-card {
+                padding: 25px;
+            }
+            
+            .instructions {
+                padding: 30px;
+            }
+            
+            .logo {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="background-container">
+        <div class="background-image"></div>
+        <div class="background-overlay"></div>
+    </div>
+
+    <!-- Floating Elements -->
+    <div class="floating-elements">
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+    </div>
+
+    <!-- Audio Element -->
+    <audio id="bg-music" loop>
+        <source src="https://files.catbox.moe/no2akz.mp3" type="audio/mp3">
+    </audio>
+
+    <!-- Audio Control -->
+    <div class="audio-control" id="audio-control">
+        <i class="fas fa-volume-up"></i>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i> Nomor berhasil disalin!
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-money-bill-wave"></i>
+            </div>
+            <h1>Payment Gateway</h1>
+            <p class="subtitle">Lakukan pembayaran dengan mudah melalui berbagai metode pembayaran digital. Transfer ke nomor <span class="highlight">083821418153</span> dengan nama yang sesuai.</p>
+        </header>
+
+        <div class="payment-container">
+            <div class="payment-card">
+                <div class="payment-header">
+                    <div class="payment-icon dana-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h2 class="payment-title">DANA</h2>
+                </div>
+                <div class="payment-details">
+                    <p>Nomor:</p>
+                    <p class="account-number" id="dana-number">083821418153</p>
+                    <p>Nama:</p>
+                    <p class="account-name">Admin</p>
+                    <button class="copy-btn" data-number="083821418153">
+                        <i class="fas fa-copy"></i> Salin Nomor
+                    </button>
+                </div>
+            </div>
+
+            <div class="payment-card">
+                <div class="payment-header">
+                    <div class="payment-icon gopay-icon">
+                        <i class="fab fa-google-wallet"></i>
+                    </div>
+                    <h2 class="payment-title">GOPAY</h2>
+                </div>
+                <div class="payment-details">
+                    <p>Nomor:</p>
+                    <p class="account-number" id="gopay-number">083821418153</p>
+                    <p>Nama:</p>
+                    <p class="account-name">Admin</p>
+                    <button class="copy-btn" data-number="083821418153">
+                        <i class="fas fa-copy"></i> Salin Nomor
+                    </button>
+                </div>
+            </div>
+
+            <div class="payment-card">
+                <div class="payment-header">
+                    <div class="payment-icon ovo-icon">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <h2 class="payment-title">OVO</h2>
+                </div>
+                <div class="payment-details">
+                    <p>Nomor:</p>
+                    <p class="account-number" id="ovo-number">083821418153</p>
+                    <p>Nama:</p>
+                    <p class="account-name">Admin</p>
+                    <button class="copy-btn" data-number="083821418153">
+                        <i class="fas fa-copy"></i> Salin Nomor
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h2>Cara Melakukan Pembayaran</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <p>Pilih metode pembayaran yang diinginkan (DANA, GOPAY, atau OVO)</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <p>Salin nomor rekening dengan menekan tombol "Salin Nomor"</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <p>Buka aplikasi dompet digital Anda dan transfer ke nomor yang telah disalin</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <p>Transfer sesuai dengan jumlah yang tertera pada pesanan Anda</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <p>Simpan bukti transfer sebagai konfirmasi pembayaran</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">6</div>
+                    <p>Tunggu konfirmasi dari admin setelah pembayaran berhasil</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2023 Payment Gateway | Semua hak dilindungi</p>
+            <p>Hubungi admin jika mengalami kendala dalam pembayaran</p>
+        </footer>
+    </div>
+
+    <script>
+        // Audio control functionality
+        const audio = document.getElementById('bg-music');
+        const audioControl = document.getElementById('audio-control');
+        const audioIcon = audioControl.querySelector('i');
+        
+        // Initially mute the audio
+        audio.muted = true;
+        
+        audioControl.addEventListener('click', function() {
+            if (audio.muted) {
+                audio.muted = false;
+                audio.play();
+                audioIcon.classList.remove('fa-volume-mute');
+                audioIcon.classList.add('fa-volume-up');
+            } else {
+                audio.muted = true;
+                audioIcon.classList.remove('fa-volume-up');
+                audioIcon.classList.add('fa-volume-mute');
+            }
+        });
+
+        // Copy to clipboard functionality
+        const copyButtons = document.querySelectorAll('.copy-btn');
+        const notification = document.getElementById('notification');
+        
+        copyButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const number = this.getAttribute('data-number');
+                
+                // Copy to clipboard
+                navigator.clipboard.writeText(number).then(() => {
+                    // Show notification
+                    notification.classList.add('show');
+                    
+                    // Hide notification after 2 seconds
+                    setTimeout(() => {
+                        notification.classList.remove('show');
+                    }, 2000);
+                });
+            });
+        });
+        
+        // Add animation to elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.8s ease forwards';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all payment cards and steps
+        document.querySelectorAll('.payment-card, .step').forEach(el => {
+            el.style.opacity = '0';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
